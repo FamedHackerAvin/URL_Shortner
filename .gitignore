@@ -4,3 +4,4 @@ __pycache__/
 notes.md
 ignoresrc.py
 .vscode
+.ruff_cache

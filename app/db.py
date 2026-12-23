@@ -1,4 +1,3 @@
-from pydantic import BaseModel, HttpUrl
 import os
 from dotenv import load_dotenv
 import psycopg
@@ -36,11 +35,3 @@ def insert(code: str, url: str):
     with psycopg.connect(db_url) as conn:
         with conn.cursor() as cur:
             cur.execute("INSERT INTO urlcode (code,url) VALUES (%s,%s)", (code, url))
-
-
-code_url = {}
-url_code = {}
-
-
-class URLs(BaseModel):
-    url: HttpUrl
